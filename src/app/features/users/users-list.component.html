@@ -1,0 +1,77 @@
+<mat-card>
+  <mat-card-title>👥 Gestão de Usuários</mat-card-title>
+  <mat-card-subtitle>Administre contas, permissões e status</mat-card-subtitle>
+
+  <div class="toolbar">
+    <button mat-raised-button color="primary" [routerLink]="['/users/new']">
+      <mat-icon>add</mat-icon> Novo Usuário
+    </button>
+  </div>
+
+  @if (loading) {
+    <div class="loading-container">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+  }
+
+  @if (!loading) {
+    <table mat-table [dataSource]="users" class="mat-elevation-z8">
+
+      <!-- ID -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>ID</th>
+        <td mat-cell *matCellDef="let user">{{ user.id }}</td>
+      </ng-container>
+
+      <!-- Usuário -->
+      <ng-container matColumnDef="username">
+        <th mat-header-cell *matHeaderCellDef>Usuário</th>
+        <td mat-cell *matCellDef="let user">
+          <mat-icon color="primary">person</mat-icon> {{ user.username }}
+        </td>
+      </ng-container>
+
+      <!-- Email -->
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef>Email</th>
+        <td mat-cell *matCellDef="let user">{{ user.email }}</td>
+      </ng-container>
+
+      <!-- Função -->
+      <ng-container matColumnDef="role">
+        <th mat-header-cell *matHeaderCellDef>Função</th>
+        <td mat-cell *matCellDef="let user">
+          <mat-chip [color]="user.role === 'Admin' ? 'warn' : 'accent'" selected>
+            {{ user.role }}
+          </mat-chip>
+        </td>
+      </ng-container>
+
+      <!-- Status -->
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let user">
+          <mat-chip [color]="user.status === 'Ativo' ? 'primary' : 'warn'" selected>
+            {{ user.status }}
+          </mat-chip>
+        </td>
+      </ng-container>
+
+      <!-- Ações -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Ações</th>
+        <td mat-cell *matCellDef="let user">
+          <button mat-icon-button color="accent" matTooltip="Editar" [routerLink]="['/users', user.id, 'edit']">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" matTooltip="Excluir" (click)="deleteUser(user.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  }
+</mat-card>

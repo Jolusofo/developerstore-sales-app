@@ -1,0 +1,40 @@
+<h2>{{ isEdit ? 'Editar Usuário' : 'Novo Usuário' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-form-field appearance="fill">
+    <mat-label>Usuário</mat-label>
+    <input matInput formControlName="username">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Email</mat-label>
+    <input matInput type="email" formControlName="email">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Função</mat-label>
+    <mat-select formControlName="role">
+      <mat-option value="Admin">Admin</mat-option>
+      <mat-option value="User">User</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Status</mat-label>
+    <mat-select formControlName="status">
+      <mat-option value="Active">Ativo</mat-option>
+      <mat-option value="Inactive">Inativo</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  @if (!isEdit) {
+    <mat-form-field appearance="fill">
+      <mat-label>Senha</mat-label>
+      <input matInput type="password" formControlName="password">
+    </mat-form-field>
+  }
+
+  <button mat-raised-button color="primary" type="submit">
+    {{ isEdit ? 'Salvar Alterações' : 'Cadastrar' }}
+  </button>
+</form>

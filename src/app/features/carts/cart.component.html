@@ -1,0 +1,83 @@
+<div class="cart-container">
+
+  @if (cart.items.length) {
+    <mat-card>
+      <mat-card-title>🛒 Meu Carrinho</mat-card-title>
+      <mat-card-subtitle>{{ cart.items.length }} itens</mat-card-subtitle>
+
+      <table mat-table [dataSource]="cart.items" class="mat-elevation-z8">
+
+        <!-- Produto -->
+        <ng-container matColumnDef="title">
+          <th mat-header-cell *matHeaderCellDef> Produto </th>
+          <td mat-cell *matCellDef="let item">
+            <div class="product-info">
+              <span>{{ item.title }}</span>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Preço -->
+        <ng-container matColumnDef="price">
+          <th mat-header-cell *matHeaderCellDef> Preço </th>
+          <td mat-cell *matCellDef="let item">
+            {{ item.price | currency:'BRL' }}
+          </td>
+        </ng-container>
+
+        <!-- Quantidade -->
+        <ng-container matColumnDef="quantity">
+          <th mat-header-cell *matHeaderCellDef> Qtd </th>
+          <td mat-cell *matCellDef="let item">
+            <button mat-mini-fab color="primary" (click)="decreaseQuantity(item.id)">
+              <mat-icon>remove</mat-icon>
+            </button>
+            <span class="quantity">{{ item.quantity }}</span>
+            <button mat-mini-fab color="primary" (click)="increaseQuantity(item.id)">
+              <mat-icon>add</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <!-- Total -->
+        <ng-container matColumnDef="total">
+          <th mat-header-cell *matHeaderCellDef> Total </th>
+          <td mat-cell *matCellDef="let item">
+            {{ item.total | currency:'BRL' }}
+          </td>
+        </ng-container>
+
+        <!-- Ações -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef> Remover </th>
+          <td mat-cell *matCellDef="let item">
+            <button mat-icon-button color="warn" (click)="removeItem(item.id)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+
+      <!-- Resumo do Carrinho -->
+      <div class="cart-summary">
+        <h3>Total: {{ cart.totalAmount | currency:'BRL' }}</h3>
+        <button mat-raised-button color="accent" routerLink="/checkout">
+          Finalizar Compra
+        </button>
+      </div>
+    </mat-card>
+  }
+  @else {
+    <div class="empty-cart">
+      <mat-icon>remove_shopping_cart</mat-icon>
+      <h2>Seu carrinho está vazio</h2>
+      <button mat-raised-button color="primary" routerLink="/products">
+        Ver produtos
+      </button>
+    </div>
+  }
+
+</div>

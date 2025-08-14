@@ -1,0 +1,24 @@
+mat-card {
+  margin: 2rem;
+  padding: 1rem;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+mat-chip {
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+}

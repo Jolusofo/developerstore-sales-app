@@ -1,0 +1,82 @@
+<div class="products-container">
+
+  <!-- Filtros -->
+  <mat-card class="filters">
+    <form [formGroup]="filterForm" (ngSubmit)="applyFilters()">
+      <div class="filter-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Buscar</mat-label>
+          <input matInput placeholder="Nome do produto" formControlName="title">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Categoria</mat-label>
+          <mat-select formControlName="category">
+            <mat-option value="">Todas</mat-option>
+            <mat-option value="Eletrônicos">Eletrônicos</mat-option>
+            <mat-option value="Roupas">Roupas</mat-option>
+            <mat-option value="Livros">Livros</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Preço Mínimo</mat-label>
+          <input matInput type="number" formControlName="minPrice">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Preço Máximo</mat-label>
+          <input matInput type="number" formControlName="maxPrice">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Ordenar por</mat-label>
+          <mat-select formControlName="order">
+            <mat-option value="">Padrão</mat-option>
+            <mat-option value="title_asc">Título (A-Z)</mat-option>
+            <mat-option value="title_desc">Título (Z-A)</mat-option>
+            <mat-option value="price_asc">Preço (menor primeiro)</mat-option>
+            <mat-option value="price_desc">Preço (maior primeiro)</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <div class="filter-actions">
+          <button mat-raised-button color="primary" type="submit">Aplicar</button>
+          <button mat-button type="button" (click)="clearFilters()">Limpar</button>
+        </div>
+      </div>
+    </form>
+  </mat-card>
+
+  <!-- Lista de produtos -->
+  @if (!loading) {
+    <div class="product-grid">
+      @for (product of products; track product.id) {
+        <mat-card class="product-card">
+          <img mat-card-image [src]="product.image" alt="{{product.title}}">
+          <mat-card-content>
+            <h3>{{product.title}}</h3>
+            <p class="price">R$ {{product.price | number:'1.2-2'}}</p>
+            <p class="category">{{product.category}}</p>
+          </mat-card-content>
+          <mat-card-actions>
+            <button mat-raised-button color="accent" (click)="addToCart(product)">
+              <mat-icon>add_shopping_cart</mat-icon> Comprar
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+  } @else {
+    <div class="loading">Carregando produtos...</div>
+  }
+
+  <!-- Paginação -->
+  <mat-paginator
+    [length]="totalItems"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="[6, 12, 24]"
+    (page)="onPageChange($event)">
+  </mat-paginator>
+
+</div>

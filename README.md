@@ -1,59 +1,79 @@
-# DeveloperStore
+# 🚀 Developer Store
+Bem-vindo(a) ao Developer Store! Este é um projeto  construído com Angular e focado em uma arquitetura de componentes moderna e testável.
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.5.
+## 🛠️ Tecnologias Utilizadas
+Este projeto utiliza um conjunto de tecnologias modernas e robustas para desenvolvimento web:
 
-## Development server
+Angular v20.1.0: Framework para a construção da aplicação.
 
-To start a local development server, run:
+TypeScript: Linguagem de programação que adiciona tipagem estática ao JavaScript.
 
+Jest & jest-preset-angular: Ambiente de testes unitários de alta performance.
+
+Angular Material: Componentes de UI baseados no Material Design para uma experiência de usuário consistente.
+
+RxJS: Biblioteca para programação reativa, essencial para o gerenciamento de estados e chamadas assíncronas.
+
+SCSS: Pré-processador de CSS para estilos mais organizados e poderosos.
+
+# ⚙️ Instalação e Configuração
+Siga estes passos para configurar e executar o projeto em seu ambiente local.
+
+1. Pré-requisitos
+Certifique-se de ter o Node.js e o npm (ou yarn) instalados em sua máquina. A versão do Angular CLI utilizada é a v20.1.5.
+
+2. Clone o repositório
 ```bash
-ng serve
+git clone <URL_DO_SEU_REPOSITORIO>
+```
+```bash
+cd developer-store
+```
+3. Instale as dependências
+   
+```bash
+npm install
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### ou
+```bash
+yarn install
+```
+## ▶️ Scripts Disponíveis
+Use os seguintes comandos para executar as tarefas mais comuns do projeto.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
 
 ```bash
-ng generate component component-name
+npm start
 ```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
+Inicia o servidor de desenvolvimento. A aplicação estará disponível em http://localhost:4200/.
 ```bash
-ng generate --help
+npm run build
 ```
-
-## Building
-
-To build the project run:
-
+Compila o projeto para o ambiente de produção. Os arquivos compilados serão gerados na pasta dist/.
 ```bash
-ng build
+npm run test
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
+Executa os testes unitários com o Jest e exibe os resultados no console.
 ```bash
-ng test
+npm run test:watch
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
+Executa os testes em modo de observação. Ideal para o TDD (Test-Driven Development), pois os testes rodam automaticamente a cada alteração nos arquivos.
 ```bash
-ng e2e
+npm run test:coverage
 ```
+Executa os testes e gera um relatório de cobertura de código, mostrando quais partes do código foram testadas.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+# 🧪 Testes Unitários
+Este projeto utiliza o Jest para testes unitários, integrado ao Angular através do @angular-builders/jest. O arquivo jest.config.js e o setup-jest.ts estão configurados para um ambiente de testes moderno e eficiente.
 
-## Additional Resources
+Para garantir que seus testes funcionem corretamente, a configuração inclui a integração do zone.js/testing para simular as zonas do Angular.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 🗺️ Estrutura do Projeto
+O projeto segue uma estrutura modular e organizada, com os principais arquivos localizados em src/app:
+
+core/: Contém serviços, como UsersService, que podem ser usados em toda a aplicação.
+
+features/: Componentes e módulos de funcionalidades específicas da aplicação, como users e carts.
+
+shared/: Componentes reutilizáveis, como o HeaderComponent.

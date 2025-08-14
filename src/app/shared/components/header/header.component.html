@@ -1,0 +1,15 @@
+
+<mat-toolbar color="primary" class="header-toolbar">
+  <span class="logo" routerLink="/">DeveloperStore</span>
+
+  <span class="spacer"></span>
+
+  <button mat-icon-button routerLink="/products" aria-label="Produtos">
+    <mat-icon>storefront</mat-icon>
+  </button>
+
+  <button mat-icon-button routerLink="/cart" aria-label="Carrinho"
+          [matBadge]="cartCount$ | async" matBadgeColor="accent">
+    <mat-icon>shopping_cart</mat-icon>
+  </button>
+</mat-toolbar>

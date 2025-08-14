@@ -1,0 +1,128 @@
+<div class="checkout-container">
+
+  <!-- Etapas do Checkout -->
+  <mat-horizontal-stepper [linear]="true" #stepper>
+
+    <!-- Etapa 1: Endereço -->
+    <mat-step [stepControl]="addressForm">
+      <form [formGroup]="addressForm">
+        <ng-template matStepLabel>Endereço de Entrega</ng-template>
+
+        <mat-card>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>CEP</mat-label>
+            <input matInput formControlName="cep" placeholder="00000-000">
+            @if (addressForm.get('cep')?.invalid) {
+              <mat-error>CEP inválido</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Rua</mat-label>
+            <input matInput formControlName="street">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Número</mat-label>
+            <input matInput formControlName="number">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Bairro</mat-label>
+            <input matInput formControlName="district">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Cidade</mat-label>
+            <input matInput formControlName="city">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Estado</mat-label>
+            <input matInput formControlName="state">
+          </mat-form-field>
+        </mat-card>
+
+        <div class="step-actions">
+          <button mat-raised-button color="primary" matStepperNext [disabled]="addressForm.invalid">
+            Continuar
+          </button>
+        </div>
+      </form>
+    </mat-step>
+
+    <!-- Etapa 2: Pagamento -->
+    <mat-step [stepControl]="paymentForm">
+      <form [formGroup]="paymentForm">
+        <ng-template matStepLabel>Pagamento</ng-template>
+
+        <mat-card>
+          <mat-radio-group formControlName="paymentMethod" class="payment-options">
+            <mat-radio-button value="credit">💳 Cartão de Crédito</mat-radio-button>
+            <mat-radio-button value="pix">⚡ Pix</mat-radio-button>
+            <mat-radio-button value="boleto">📄 Boleto Bancário</mat-radio-button>
+          </mat-radio-group>
+
+          @if (paymentForm.get('paymentMethod')?.value === 'credit') {
+            <div class="credit-card-form">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Número do Cartão</mat-label>
+                <input matInput formControlName="cardNumber" placeholder="0000 0000 0000 0000">
+              </mat-form-field>
+
+              <div class="card-row">
+                <mat-form-field appearance="outline" class="half-width">
+                  <mat-label>Validade</mat-label>
+                  <input matInput formControlName="expiry" placeholder="MM/AA">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="half-width">
+                  <mat-label>CVV</mat-label>
+                  <input matInput formControlName="cvv" type="password">
+                </mat-form-field>
+              </div>
+            </div>
+          }
+        </mat-card>
+
+        <div class="step-actions">
+          <button mat-button matStepperPrevious>Voltar</button>
+          <button mat-raised-button color="primary" matStepperNext [disabled]="paymentForm.invalid">
+            Continuar
+          </button>
+        </div>
+      </form>
+    </mat-step>
+
+    <!-- Etapa 3: Revisão -->
+    <mat-step>
+      <ng-template matStepLabel>Revisão do Pedido</ng-template>
+
+      <mat-card>
+        <h3>Resumo da Compra</h3>
+        <div class="order-summary">
+          @for (item of mockCart.items; track item) {
+            <div class="summary-item">
+              <span>{{ item.title }} (x{{ item.quantity }})</span>
+              <span>{{ item.total | currency:'BRL' }}</span>
+            </div>
+          }
+        </div>
+
+        <div class="total-summary">
+          <strong>Total:</strong>
+          <span>{{ mockCart.totalAmount | currency:'BRL' }}</span>
+        </div>
+      </mat-card>
+
+      <div class="step-actions">
+        <button mat-button matStepperPrevious>Voltar</button>
+        <button mat-raised-button color="accent" (click)="finalizarPedido()">
+          Finalizar Pedido
+        </button>
+      </div>
+    </mat-step>
+
+  </mat-horizontal-stepper>
+
+</div>

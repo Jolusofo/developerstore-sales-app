@@ -1,0 +1,47 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <h2>Entrar no DeveloperStore</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+      <!-- Usuário -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Usuário</mat-label>
+        <input matInput formControlName="username" placeholder="Digite seu usuário">
+
+        @if (form.controls.username.hasError('required')) {
+          <mat-error>Usuário é obrigatório</mat-error>
+        }
+        @else if (form.controls.username.hasError('minlength')) {
+          <mat-error>Usuário deve ter no mínimo 3 caracteres</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Senha -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Senha</mat-label>
+        <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" placeholder="Digite sua senha">
+        <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
+          <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+
+        @if (form.controls.password.hasError('required')) {
+          <mat-error>Senha é obrigatória</mat-error>
+        }
+        @else if (form.controls.password.hasError('minlength')) {
+          <mat-error>Senha deve ter no mínimo 6 caracteres</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Botão -->
+      <button mat-raised-button color="primary" class="full-width" [disabled]="loading">
+        {{ loading ? 'Entrando...' : 'Entrar' }}
+      </button>
+
+      <!-- Mensagem de erro -->
+      @if (errorMessage) {
+        <p class="error-message">{{ errorMessage }}</p>
+      }
+    </form>
+  </mat-card>
+</div>

@@ -1,0 +1,14 @@
+.header-toolbar {
+  width: 100%;
+  display: flex;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
